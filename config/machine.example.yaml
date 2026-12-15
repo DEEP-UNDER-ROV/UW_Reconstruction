@@ -1,12 +1,13 @@
 machine:
+  workspace: /home/taka/ROV/reconstruction/uwrecon
   data_root: /home/taka/ROV/3d_reconstruction/datasets
-  runs_root: /home/taka/ROV/3d_reconstruction/runs
+  runs_root: /home/taka/ROV/reconstruction/runs
   calib_root: /home/taka/ROV/3d_reconstruction/calib
   micromamba: micromamba
+  gpu: 0
+  launch_prefix: [systemd-run, --user, --scope, -p, MemoryMax=12G, -p, MemorySwapMax=0]
   envs:
-    core: uw-core
-    t2splat: t2splat
-    tsplus: triangle-splatting2
-    meshsplat: mesh-splatting
-    trisplat: triangle-splatting
-    watersplat: water-splatting
+    bench: /home/taka/ROV/3d_reconstruction/T2Splat-underwater/env
+    t2splat: /home/taka/ROV/3d_reconstruction/T2Splat-underwater/env
+  backends:
+    t2splat: /home/taka/ROV/3d_reconstruction/T2Splat-underwater
