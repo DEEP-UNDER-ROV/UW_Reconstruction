@@ -1,0 +1,8 @@
+experiment:
+  name: smoke
+  scenes: [d5_dermaga]
+  methods: [t2splat]
+  overrides:
+    t2splat:
+      method.training.iterations: 1000
+      method.texture.iterations: 200

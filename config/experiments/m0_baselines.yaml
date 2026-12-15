@@ -7,6 +7,6 @@ experiment:
       d5_dermaga:
         psnr: 20.64
         ssim: 0.825
-        lpips_vgg: 0.288
+        lpips_vgg_gs: 0.288
         faces: 806316
         train_time_min: 70
