@@ -23,7 +23,7 @@ def git_revision(repo_path):
     return commit + ("-dirty" if dirty else "")
 
 
-def write_run_record(run_path, resolved_params, repos):
+def write_provenance(run_path, resolved_params, repos):
     run_path = Path(run_path)
     resolved_params.dump(run_path / "params_resolved.yaml")
     record = {
@@ -31,5 +31,5 @@ def write_run_record(run_path, resolved_params, repos):
         "host": platform.node(),
         "revisions": {name: git_revision(path) for name, path in repos.items()},
     }
-    (run_path / "run.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    (run_path / "provenance.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return record
