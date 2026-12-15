@@ -4,6 +4,7 @@ scene:
   images: images
   sparse: sparse/0
   depth: ""
+  masks: ""
   resolution:
     width: 632
     height: 357

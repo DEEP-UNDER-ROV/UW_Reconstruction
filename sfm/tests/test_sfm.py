@@ -28,3 +28,10 @@ def test_yaml_becomes_rig_pipeline_env():
 def test_typo_is_caught():
     p = params.Params({"sfm": {"raw": "d4", "dense": {"fusion": {"blok": 150}}}})
     assert sfm.unknown_params(p) == ["sfm.dense.fusion.blok"]
+
+
+def test_rig_config_is_found_next_to_rig_pipeline():
+    p = params.Params({"machine": {"data_root": "/data"},
+                       "sfm": {"raw": "d4", "rig": {"config": "configs/d455_stereo_air_rig_config.json"}}})
+    _, env = sfm.build_command(p)
+    assert env["RIG_CONFIG"].endswith("sfm/colmap_rig/configs/d455_stereo_air_rig_config.json")

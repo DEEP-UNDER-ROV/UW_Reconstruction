@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uwrecon_bench"
+version = "0.1.0"
+description = "One evaluator and one results table for every backend"
+requires-python = ">=3.10"
+dependencies = ["uwrecon_core", "numpy", "pillow"]
+
+[project.optional-dependencies]
+lpips = ["torch", "lpips==0.1.4"]
+
+[project.scripts]
+uwrecon-evaluate = "uwrecon_bench.evaluator_main:main"
+uwrecon-report = "uwrecon_bench.report_main:main"
+
+[tool.setuptools]
+packages = ["uwrecon_bench"]

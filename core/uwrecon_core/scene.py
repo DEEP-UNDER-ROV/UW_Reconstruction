@@ -13,6 +13,7 @@ class SceneSpec:
     images_dir: str
     sparse_dir: str
     depth_dir: str
+    masks_dir: str
     test_every: int
     max_primitives: int
     max_principal_offset_px: float
@@ -25,6 +26,7 @@ class SceneSpec:
             images_dir=params.get("scene.images", "images"),
             sparse_dir=params.get("scene.sparse", "sparse/0"),
             depth_dir=params.get("scene.depth", ""),
+            masks_dir=params.get("scene.masks", ""),
             test_every=int(params.get("scene.split.test_every", 8)),
             max_primitives=int(params.get("scene.budget.max_primitives", 1_000_000)),
             max_principal_offset_px=float(params.get("scene.check.max_principal_offset_px", 0.5)),
@@ -37,6 +39,10 @@ class SceneSpec:
     @property
     def sparse_path(self):
         return self.root / self.sparse_dir
+
+    @property
+    def masks_path(self):
+        return self.root / self.masks_dir if self.masks_dir else None
 
     @property
     def depth_path(self):
@@ -71,6 +77,8 @@ def check_layout(spec):
         problems.append(f"missing sparse model {spec.sparse_path}")
     if spec.depth_path is not None and not spec.depth_path.is_dir():
         problems.append(f"missing depth folder {spec.depth_path}")
+    if spec.masks_path is not None and not spec.masks_path.is_dir():
+        problems.append(f"missing masks folder {spec.masks_path}")
     if problems:
         return problems
 

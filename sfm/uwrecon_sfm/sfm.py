@@ -9,6 +9,8 @@ ENV_BY_PARAM = {
     "sfm.stages.from": "FROM",
     "sfm.stages.to": "TO",
     "sfm.slice": "SLICE",
+    "sfm.layout.copy_images": "COPY",
+    "sfm.layout.images": "IMAGES",
     "sfm.enhance.clahe": "CLAHE",
     "sfm.water.mode": "WATER",
     "sfm.mesh.method": "MESH",
@@ -37,9 +39,11 @@ ENV_BY_PARAM = {
     "sfm.mapper.max_runtime": "MAX_RUNTIME",
     "sfm.mapper.extra_args": "MAPPER_ARGS",
 }
-PATH_PARAMS = {"sfm.rig.config", "sfm.matching.image_list", "sfm.matching.vocab_tree"}
+CALIB_PATH_PARAMS = {"sfm.matching.image_list", "sfm.matching.vocab_tree"}
+DATA_PATH_PARAMS = {"sfm.layout.images"}
 
-RIG_PIPELINE = Path(__file__).resolve().parents[1] / "colmap_rig" / "rig_pipeline.sh"
+COLMAP_RIG = Path(__file__).resolve().parents[1] / "colmap_rig"
+RIG_PIPELINE = COLMAP_RIG / "rig_pipeline.sh"
 
 
 def env_value(value):
@@ -63,8 +67,12 @@ def build_command(params):
         if not params.has(name):
             continue
         value = params.get(name)
-        if name in PATH_PARAMS:
+        if name in CALIB_PATH_PARAMS:
             value = calib_root / value
+        elif name in DATA_PATH_PARAMS:
+            value = data_root / value
+        elif name == "sfm.rig.config":
+            value = COLMAP_RIG / value
         env[variable] = env_value(value)
     if params.has("sfm.work"):
         env["WORK"] = str(data_root / params.get("sfm.work"))

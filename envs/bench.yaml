@@ -1,0 +1,15 @@
+name: uw-bench
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - pillow
+  - pyyaml
+  - pytest
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.7.1
+      - lpips==0.1.4
+      - -e ../core
+      - -e ../bench

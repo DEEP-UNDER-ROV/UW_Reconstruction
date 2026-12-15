@@ -1,0 +1,7 @@
+bench:
+  naming: name
+  device: cuda
+  lpips:
+    enable: true
+    nets: [vgg, alex]
+    conventions: [official, gs]
