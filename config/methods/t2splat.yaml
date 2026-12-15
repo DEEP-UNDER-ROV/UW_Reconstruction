@@ -9,9 +9,7 @@ method:
       PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
   training:
     iterations: 30000
-    data_device: cpu
   texture:
     enable: true
     face_tex_res: 8
     iterations: 5000
-    texture_adam_offload: true

@@ -11,3 +11,7 @@ machine:
     t2splat: /home/taka/ROV/3d_reconstruction/T2Splat-underwater/env
   backends:
     t2splat: /home/taka/ROV/3d_reconstruction/T2Splat-underwater
+  method_overrides:
+    t2splat:
+      method.training.data_device: cpu
+      method.texture.texture_adam_offload: true

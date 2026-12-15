@@ -41,6 +41,9 @@ def resolve_run(param_dir, scene_file, method_file, experiment_file, overrides):
     resolved = params.load(files, param_dir)
     for name, value in resolved.get(f"experiment.overrides.{method_file}", {}).items():
         resolved.set(name, value)
+    # hardware limits of this machine, e.g. offloading to the CPU on an 8 GB GPU, applied after the science settings
+    for name, value in resolved.get(f"machine.method_overrides.{method_file}", {}).items():
+        resolved.set(name, value)
     for setting in overrides:
         params.apply_override(resolved, setting)
     return resolved

@@ -40,6 +40,9 @@ def make_workspace(tmp_path):
           micromamba: {fake_mamba}
           envs:
             copy: copy_env
+          method_overrides:
+            copycat:
+              method.training.data_device: cpu
     """)
     write(config / "datasets" / "toy.yaml", """
         scene:
@@ -75,6 +78,7 @@ def test_plan_applies_method_overrides(tmp_path):
     assert len(plans) == 1
     assert plans[0].resolved.get("method.training.iterations") == 10
     assert plans[0].resolved.get("method.extra") == 1
+    assert plans[0].resolved.get("method.training.data_device") == "cpu"
     command = runner.adapter_command(plans[0].resolved, "/runs/x")
     assert command[1:4] == ["run", "-n", "copy_env"]
 
