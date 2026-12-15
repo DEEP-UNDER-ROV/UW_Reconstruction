@@ -1,10 +1,12 @@
 method:
   name: t2splat
   backend: t2splat
+  adapter: t2splat_adapter.train_main
   upstream:
     dataset_preset: mipnerf360
-    config: configs/d5.yaml
-    scene: d5_dermaga_splat_half_cc
+    scene_kind: outdoor
+    env_vars:
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
   training:
     iterations: 30000
   texture:
