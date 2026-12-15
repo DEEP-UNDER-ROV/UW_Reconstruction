@@ -6,11 +6,11 @@ backends:
     url: https://github.com/ynht-edu/triangle-splatting2-underwater.git
     role: baseline
   meshsplat:
-    url: ""
+    url: https://github.com/ynht-edu/mesh-splatting-underwater.git
     role: baseline
   trisplat:
     url: https://github.com/trianglesplatting/triangle-splatting.git
     role: baseline
   watersplat:
-    url: ""
+    url: https://github.com/water-splatting/water-splatting.git
     role: baseline
