@@ -1,0 +1,15 @@
+scene:
+  name: d5_dermaga
+  path: d5_dermaga_splat_half_cc
+  images: images
+  sparse: sparse/0
+  depth: ""
+  resolution:
+    width: 632
+    height: 357
+  split:
+    test_every: 8
+  budget:
+    max_primitives: 1000000
+  check:
+    max_principal_offset_px: 0.5

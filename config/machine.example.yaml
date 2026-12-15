@@ -1,0 +1,12 @@
+machine:
+  data_root: /home/taka/ROV/3d_reconstruction/datasets
+  runs_root: /home/taka/ROV/3d_reconstruction/runs
+  calib_root: /home/taka/ROV/3d_reconstruction/calib
+  micromamba: micromamba
+  envs:
+    core: uw-core
+    t2splat: t2splat
+    tsplus: triangle-splatting2
+    meshsplat: mesh-splatting
+    trisplat: triangle-splatting
+    watersplat: water-splatting

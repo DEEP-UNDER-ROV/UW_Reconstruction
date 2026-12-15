@@ -1,0 +1,14 @@
+
+color: d0_offset -24.4 mm, proj_dist 0.86 m
+  depth [m]   max error [px]   mean error [px]
+      0.50            3.936             2.104
+      0.86            0.000             0.000
+      1.21            1.667             0.891
+      1.57            2.588             1.383
+      1.93            3.172             1.695
+      2.29            3.575             1.911
+      2.64            3.871             2.068
+      3.00            4.097             2.189
+
+Virtual camera: fx=fy=1031.281 cx=648.279 cy=363.275
+Wrote pinax_cfg_factory/color_config.yaml

@@ -1,0 +1,33 @@
+diff --git a/tests/test_color_utils.py b/tests/test_color_utils.py
+new file mode 100644
+index 0000000..7c34333
+--- /dev/null
++++ b/tests/test_color_utils.py
+@@ -0,0 +1,14 @@
++import torch
++
++from utils.color_utils import linear_to_srgb, srgb_to_linear
++
++
++def test_known_values():
++    srgb = torch.tensor([0.0, 0.04045, 0.5, 1.0])
++    expected = torch.tensor([0.0, 0.0031308, 0.2140411, 1.0])
++    assert torch.allclose(srgb_to_linear(srgb), expected, atol=1e-6)
++
++
++def test_round_trip():
++    srgb = torch.linspace(0.01, 1.0, 100)
++    assert torch.allclose(linear_to_srgb(srgb_to_linear(srgb)), srgb, atol=1e-5)
+diff --git a/utils/color_utils.py b/utils/color_utils.py
+index 5f25bde..ee065d6 100644
+--- a/utils/color_utils.py
++++ b/utils/color_utils.py
+@@ -2,7 +2,7 @@ import torch
+ 
+ def srgb_to_linear(x):
+     x = x.clamp(0, 1)
+-    return torch.where(x <= 0.0405, x/12.92, ((x+0.55)/1.055) **2.4)
++    return torch.where(x <= 0.04045, x/12.92, ((x + 0.055) / 1.055) **2.4)
+ 
+ def linear_to_srgb(x):
+     x = x.clamp_min(1e-8)

@@ -1,0 +1,8 @@
+cam0:
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [-0.03799537965222535, 0.03821221352025216, -0.000257793739532799, 0.0007086964633981445]
+  distortion_model: radtan
+  intrinsics: [641.6310582393911, 640.5006915148873, 648.2790066273304, 363.27540398383934]
+  resolution: [1280, 720]
+  rostopic: /camera/color/image_raw

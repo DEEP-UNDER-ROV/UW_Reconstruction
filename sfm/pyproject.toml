@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uwrecon_sfm"
+version = "0.1.0"
+description = "Rig COLMAP SfM driven by parameter files"
+requires-python = ">=3.10"
+dependencies = ["uwrecon_core"]
+
+[project.scripts]
+uwrecon-sfm = "uwrecon_sfm.sfm_main:main"
+
+[tool.setuptools]
+packages = ["uwrecon_sfm"]

@@ -1,0 +1,31 @@
+infra1: /camera/infra1/image_rect_raw <- result/11NOV_CAM_1/water_infra1_factory/calibration.yaml
+infra2: /camera/infra2/image_rect_raw <- result/11NOV_CAM_1/water_infra2_factory/calibration.yaml
+Shared port: left/right normals differ by 0.62 deg, d0 by 0.57 mm
+  normal [ 0.00683 -0.06604  0.99779]  d0 28.47 mm
+  normal [ 0.00683 -0.06604  0.99779]  d0 27.82 mm
+
+infra1: d0_offset -15.7 mm, proj_dist 0.86 m
+  depth [m]   max error [px]   mean error [px]
+      0.50            1.629             0.878
+      0.86            0.000             0.000
+      1.21            0.683             0.368
+      1.57            1.059             0.570
+      1.93            1.296             0.698
+      2.29            1.460             0.787
+      2.64            1.580             0.851
+      3.00            1.672             0.901
+
+infra2: d0_offset -15.3 mm, proj_dist 0.86 m
+  depth [m]   max error [px]   mean error [px]
+      0.50            1.589             0.856
+      0.86            0.000             0.000
+      1.21            0.666             0.359
+      1.57            1.032             0.556
+      1.93            1.264             0.681
+      2.29            1.424             0.767
+      2.64            1.540             0.830
+      3.00            1.629             0.878
+
+Rectified virtual stereo: fx=fy=684.535 cx=417.629 cy=240.772 baseline=94.99 mm
+Wrote pinax_cfg_factory/infra1_config.yaml
+Wrote pinax_cfg_factory/infra2_config.yaml

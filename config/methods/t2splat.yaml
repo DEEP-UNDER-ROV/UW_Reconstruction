@@ -1,0 +1,13 @@
+method:
+  name: t2splat
+  backend: t2splat
+  upstream:
+    dataset_preset: mipnerf360
+    config: configs/d5.yaml
+    scene: d5_dermaga_splat_half_cc
+  training:
+    iterations: 30000
+  texture:
+    enable: true
+    face_tex_res: 8
+    iterations: 5000

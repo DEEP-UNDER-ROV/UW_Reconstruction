@@ -1,0 +1,23 @@
+sfm:
+  raw: d4_shipwreck_2
+  work: d4_shipwreck_2_tri_pinax_clahe
+  rig:
+    mode: tri
+    medium: pinax
+    pinax_dir: pinax_d455
+  stages:
+    from: check
+    to: mesh
+  enhance:
+    clahe: 3
+  water:
+    mode: "0"
+  mesh:
+    method: poisson
+    poisson_trim: 7
+  dense:
+    cache_gb: 6
+    fusion:
+      min_pixels: 5
+      thin: 10
+      block: 150

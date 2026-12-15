@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uwrecon_core"
+version = "0.1.0"
+description = "Shared parameters, COLMAP io, dataset contract and run records for the uwrecon workspace"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pyyaml"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+uwrecon-params = "uwrecon_core.params_main:main"
+uwrecon-scene = "uwrecon_core.scene_main:main"
+
+[tool.setuptools]
+packages = ["uwrecon_core"]
