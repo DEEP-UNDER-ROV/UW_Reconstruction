@@ -4,5 +4,7 @@ experiment:
   methods: [t2splat]
   overrides:
     t2splat:
-      method.training.iterations: 1000
+      method.training.iterations: 8000
+      method.training.visibility_pruning: none
+      method.training.enable_heartbeat: false
       method.texture.iterations: 200
